@@ -1,0 +1,36 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.vindicator1": {
+			"geometry": "geometry.default",
+			"part_visibility": [
+				{
+					"rightArm": "query.is_angry || query.is_celebrating"
+				},
+				{
+					"leftArm": "query.is_angry || query.is_celebrating"
+				},
+				{
+					"ra1": "query.is_angry || query.is_celebrating"
+				},
+				{
+					"la1": "query.is_angry || query.is_celebrating"
+				},
+				{
+					"rightItem": "query.is_angry"
+				},
+				{
+					"arms": "!(query.is_angry || query.is_celebrating)"
+				}
+			],
+			"materials": [
+				{
+					"*": "material.default"
+				}
+			],
+			"textures": [
+				"texture.default"
+			]
+		}
+	}
+}

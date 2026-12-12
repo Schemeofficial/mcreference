@@ -1,0 +1,99 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.enderman_run": {
+			"initial_state": "default",
+			"states": {
+				"run": {
+					"animations": [
+						"carrying"
+					],
+					"transitions": [
+						{
+							"default": "query.variant!=1"
+						}
+					]
+				},
+				"default": {
+					"transitions": [
+						{
+							"run": "query.variant==1"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.enderman_wohoo": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"catch": "query.variant==2"
+						}
+					]
+				},
+				"catch": {
+					"animations": [
+						"catch_anim"
+					],
+					"transitions": [
+						{
+							"wohoo": "query.all_animations_finished"
+						}
+					]
+				},
+				"wohoo": {
+					"animations": [
+						"wohoo_anim"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"wohoo2": "query.variant==3"
+						}
+					]
+				},
+				"wohoo2": {
+					"animations": [
+						"wohoo_anim2"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"finish": "query.variant==4"
+						}
+					]
+				},
+				"finish": {
+					"animations": [
+						"finish_anim"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"wohoo": "query.variant==2"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.enderman.base_pose": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"animations": [
+						"base_pose",
+						"arms_legs"
+					]
+				}
+			}
+		}
+	}
+}

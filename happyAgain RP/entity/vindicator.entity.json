@@ -1,0 +1,72 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "go:vindicator",
+			"min_engine_version": "1.8.0",
+			"materials": {
+				"default": "vindicator"
+			},
+			"textures": {
+				"default": "textures/entity/vindicator"
+			},
+			"geometry": {
+				"default": "geometry.vindicator.v1.8"
+			},
+			"spawn_egg": {
+				"texture": "spawn_egg",
+				"texture_index": 39
+			},
+			"sound_effects": {
+				"moanGot": "moanGotSound",
+				"suck": "suckSound",
+				"suckfinish": "suckfinishSound",
+				"suckfinish2": "suckfinish2Sound"
+			},
+			"scripts": {
+				"scale": "0.9375",
+				"animate": [
+					"vindicator_base",
+					"vindicator_walk",
+					{
+						"controller_look_at_target": "query.variant==0||query.variant==1"
+					},
+					{
+						"controller_vindicator_base": "query.variant==0||query.variant==1"
+					},
+					"controller_riding",
+					"vindicator_wohoo1",
+					{
+						"run_anim": "query.variant==1"
+					}
+				]
+			},
+			"animations": {
+				"run_anim": "animation.vindicator_run",
+				"vindicator_wohoo1": "controller.animation.vindicator_wohoo",
+				"catch_anim": "animation.vindicator_catch",
+				"wohoo_anim": "animation.vindicator_wohoo",
+				"wohoo_anim2": "animation.vindicator_wohoo2",
+				"finish_anim": "animation.vindicator_finish",
+				"look_at_target_default": "animation.humanoid.look_at_target.default",
+				"look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+				"look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+				"riding.arms": "animation.vindicator.riding.arms",
+				"riding.legs": "animation.vindicator.riding.legs",
+				"vindicator_base": "animation.vindicator.base",
+				"vindicator_attack": "animation.vindicator.attack",
+				"vindicator_walk": "animation.vindicator.walk",
+				"celebrating": "animation.humanoid.celebrating",
+				"controller_look_at_target": "controller.animation.humanoid.look_at_target",
+				"controller_vindicator_base": "controller.animation.vindicator.base",
+				"controller_riding": "controller.animation.humanoid.riding",
+				"vindicator_hand_attack": "animation.vindicator.hand_attack"
+			},
+			"render_controllers": [
+				"controller.render.vindicator1"
+			],
+			"enable_attachables": true,
+			"hide_armor": true
+		}
+	}
+}

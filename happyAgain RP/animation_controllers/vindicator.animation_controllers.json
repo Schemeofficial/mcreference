@@ -1,0 +1,134 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.vindicator_wohoo": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"catch": "query.variant==2"
+						}
+					]
+				},
+				"catch": {
+					"animations": [
+						"catch_anim"
+					],
+					"transitions": [
+						{
+							"wohoo": "query.all_animations_finished"
+						}
+					]
+				},
+				"wohoo": {
+					"animations": [
+						"wohoo_anim"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"wohoo2": "query.variant==3"
+						}
+					]
+				},
+				"wohoo2": {
+					"animations": [
+						"wohoo_anim2"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"finish": "query.variant==4"
+						}
+					]
+				},
+				"finish": {
+					"animations": [
+						"finish_anim"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"wohoo": "query.variant==2"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.vindicator.base": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true,
+					"transitions": [
+						{
+							"celebrating": "query.is_celebrating"
+						},
+						{
+							"hand_attack": "!query.is_item_equipped&&variable.has_target&&variable.attack_time>=0"
+						},
+						{
+							"melee_attack": "query.is_item_equipped&&variable.has_target&&variable.attack_time>=0"
+						}
+					]
+				},
+				"hand_attack": {
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"vindicator_hand_attack"
+					],
+					"transitions": [
+						{
+							"default": "query.is_item_equipped||!variable.has_target||variable.attack_time<0||query.is_celebrating"
+						}
+					]
+				},
+				"melee_attack": {
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true,
+					"animations": [
+						"vindicator_attack"
+					],
+					"transitions": [
+						{
+							"default": "!query.is_item_equipped||!variable.has_target||variable.attack_time<0||query.is_celebrating"
+						}
+					]
+				},
+				"celebrating": {
+					"animations": [
+						"celebrating"
+					],
+					"blend_transition": 0.2,
+					"blend_via_shortest_path": true,
+					"transitions": [
+						{
+							"default": "!query.is_celebrating"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.vindicator.base.v1.0": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"animations": [
+						"vindicator_base",
+						"vindicator_attack",
+						"vindicator_walk"
+					]
+				}
+			}
+		}
+	}
+}

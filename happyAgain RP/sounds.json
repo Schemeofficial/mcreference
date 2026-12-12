@@ -1,0 +1,35 @@
+{
+    "entity_sounds": {
+        "entities": {
+            "go:zombie" : {
+                "events" : {
+                    "ambient" : "mob.zombie.say",
+                    "death" : "mob.zombie.death",
+                    "hurt" : "mob.zombie.hurt",
+                    "step" : {
+                        "pitch" : 1.0,
+                        "sound" : "mob.zombie.step",
+                        "volume" : 0.450
+                    }
+                },
+            "pitch" : [ 0.80, 1.20 ],
+            "volume" : 1.0
+            },
+            "go:vindicator" : {
+                "events" : {
+                "ambient" : "mob.vindicator.idle",
+                "ambient.in.raid" : {
+                    "pitch" : [ 0.80, 1.20 ],
+                    "sound" : "mob.vindicator.idle",
+                    "volume" : 3.0
+                },
+                "celebrate" : "mob.vindicator.celebrate",
+                "death" : "mob.vindicator.death",
+                "hurt" : "mob.vindicator.hurt"
+                },
+                "pitch" : [ 0.80, 1.20 ],
+            "volume" : 1.0
+            }
+        }
+    }
+}

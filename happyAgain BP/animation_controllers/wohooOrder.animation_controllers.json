@@ -1,0 +1,308 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.correctWohoo": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"correctt": "query.variant==2"
+						}
+					]
+				},
+				"correctt": {
+					"animations": [
+						"anim_correct"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.wohooTimeline": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"on_entry": [
+						"/event entity @p go:release"
+					],
+					"transitions": [
+						{
+							"catch1": "query.variant==2"
+						}
+					],
+					"on_exit": [
+						"/event entity @p go:got"
+					]
+				},
+				"catch1": {
+					"animations": [
+						"gotAnim"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"wohoo1": "query.all_animations_finished"
+						}
+					]
+				},
+				"wohoo1": {
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"wohoo2": "query.variant==3"
+						}
+					],
+					"on_exit": [
+						"/event entity @p go:got2",
+						"/particle minecraft:crop_growth_area_emitter ~ ~0.5 ~"
+					]
+				},
+				"wohoo2": {
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"finish1": "query.variant==4"
+						}
+					],
+					"on_exit": [
+						"/event entity @p go:gotAnimfinish"
+					]
+				},
+				"finish1": {
+					"animations": [
+						"finishedAnim"
+					],
+					"transitions": [
+						{
+							"default": "query.variant==0"
+						},
+						{
+							"wohoo1": "query.all_animations_finished"
+						}
+					],
+					"on_exit": [
+						"/event entity @s go:catched",
+						"/event entity @p go:got"
+					]
+				}
+			}
+		},
+		"controller.animation.escape": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"transitions": [
+						{
+							"Escape": "query.mark_variant!=2&&(!query.has_rider&&!(query.variant==0||query.variant==1))&&math.random_integer(1,5)==5"
+						},
+						{
+							"NoEscape": "query.mark_variant!=2&&(!query.has_rider&&!(query.variant==0||query.variant==1))&&math.random_integer(1,5)!=5"
+						}
+					]
+				},
+				"Escape": {
+					"on_entry": [
+						"/event entity @e [type=!player , c=1 , r=2] go:cencel",
+						"/tp @e [type=!player , c=2 , r=5] ~ ~1 ~ facing ~ ~ ~1",
+						"/say @p runAway",
+						"/event entity @p go:event_clear_mark",
+						"/event entity @e go:event_stop_escape"
+					],
+					"transitions": [
+						{
+							"default": "!(query.variant==0||query.variant==1)"
+						}
+					]
+				},
+				"NoEscape": {
+					"on_entry": [
+						"/ride @p start_riding @e [type=!player , c=1 , r=2] teleport_rider",
+						"/say @p noRunAway",
+						"/tp @e [type=!player , c=1 , r=2] ~ ~ ~ facing ~ ~ ~1"
+					],
+					"transitions": [
+						{
+							"default": "!(query.variant==0||query.variant==1)"
+						}
+					]
+				}
+			}
+		},
+		"controller.animation.switchCam": {
+			"initial_state": "default",
+			"states": {
+				"default": {
+					"animations": [
+						"delay"
+					],
+					"transitions": [
+						{
+							"zombie_a": "query.mark_variant==1&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"vindicator_a": "query.mark_variant==2&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"zombie_a": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~ ~.8 ~2 rot 20 180",
+						"/say @p b"
+					],
+					"transitions": [
+						{
+							"zombie_b": "query.mark_variant==1&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"zombie_b": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~ ~0.9 ~0 rot 90 180",
+						"/say @p c"
+					],
+					"transitions": [
+						{
+							"zombie_c": "query.mark_variant==1&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"zombie_c": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~.7 ~0.9 ~1 rot 20 130",
+						"/say @p d"
+					],
+					"transitions": [
+						{
+							"zombie_d": "query.mark_variant==1&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"zombie_d": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~.5 ~1.2 ~-.5 rot 40 40",
+						"/say @p e"
+					],
+					"on_exit": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~ ~0.5 ~ facing ~ ~1 ~1",
+						"/say @p a"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant==1&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"vindicator_a": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~1 ~.8 ~-.3 rot -10 60",
+						"/say @p b"
+					],
+					"transitions": [
+						{
+							"vindicator_b": "query.mark_variant==2&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"vindicator_b": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~1 ~1 ~0.5 rot 0 100",
+						"/say @p c"
+					],
+					"transitions": [
+						{
+							"vindicator_c": "query.mark_variant==2&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"vindicator_c": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~ ~.3 ~.5 rot -80 180",
+						"/say @p d"
+					],
+					"transitions": [
+						{
+							"vindicator_d": "query.mark_variant==2&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				},
+				"vindicator_d": {
+					"animations": [
+						"delay"
+					],
+					"on_entry": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~ ~1.7 ~-.4 rot 50 0",
+						"/say @p e"
+					],
+					"on_exit": [
+						"/camera @p set minecraft:free ease 1 in_out_quart pos ~-1 ~.2 ~.7 rot -30 240",
+						"/say @p a"
+					],
+					"transitions": [
+						{
+							"default": "query.mark_variant==2&&(variable.attack_time>0&&query.variant>=1)&&query.all_animations_finished==1"
+						},
+						{
+							"default": "query.mark_variant==0"
+						}
+					]
+				}
+			}
+		}
+	}
+}
